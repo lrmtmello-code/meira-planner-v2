@@ -324,7 +324,7 @@ export default function App() {
           <div style={s.hero}>
             <small style={s.label}>RESUMO FINANCEIRO</small>
             <div style={s.heroMoney}>R$ {money(stats.received)}</div>
-            <div style={{color:"#8A8A85",fontSize:12}}>recebido em {MONTHS[month].toLowerCase()}</div>
+            <div style={{color:"#496778",fontSize:12}}>recebido em {MONTHS[month].toLowerCase()}</div>
             <div style={s.gridStats}>
               <MiniStat icon={<CircleDollarSign size={15}/>} label="A receber" value={stats.pending}/>
               <MiniStat icon={<TrendingDown size={15}/>} label="Saídas" value={stats.outgoing}/>
@@ -422,7 +422,7 @@ function AuthScreen({authMode,setAuthMode,authEmail,setAuthEmail,authPassword,se
       <form onSubmit={authSubmit}>
         <Label>E-mail</Label><input style={s.input} type="email" required value={authEmail} onChange={e=>setAuthEmail(e.target.value)}/>
         <Label>Senha</Label><input style={s.input} type="password" minLength="6" required value={authPassword} onChange={e=>setAuthPassword(e.target.value)}/>
-        {authMessage && <div style={{fontSize:12,color:"#E8A33D",marginTop:12,lineHeight:1.5}}>{authMessage}</div>}
+        {authMessage && <div style={{fontSize:12,color:"#496778",marginTop:12,lineHeight:1.5}}>{authMessage}</div>}
         <button style={s.submit} disabled={authBusy}>{authBusy?"carregando…":authMode==="login"?"Entrar":"Criar conta"}</button>
       </form>
       <button style={{...s.linkBtn,marginTop:14}} onClick={()=>{setAuthMode(authMode==="login"?"signup":"login");}}>
@@ -436,7 +436,7 @@ function Global(){return <style>{`
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 *{box-sizing:border-box} html,body,#root{margin:0;min-height:100%;background:#0A0A0A}
 button,input,select,textarea{font-family:'Montserrat',sans-serif}button{cursor:pointer}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #E8A33D;outline-offset:2px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #2F4A3C;outline-offset:2px}
 ::placeholder{color:#62625e}
 `}</style>}
 
@@ -468,7 +468,7 @@ function WorkCard({work,client,onUpdate,onDelete}) {
       </div>
       <Status status={work.status}/>
     </div>
-    <div style={s.valueLine}><span>R$ {money(work.totalValue)}</span><span style={{color:rest?"#C9C9C4":"#E8A33D"}}>{rest?`restam R$ ${money(rest)}`:"pago"}</span></div>
+    <div style={s.valueLine}><span>R$ {money(work.totalValue)}</span><span style={{color:rest?"#496778":"#496778"}}>{rest?`restam R$ ${money(rest)}`:"pago"}</span></div>
     <div style={s.actions}>
       {rest>0 && <button style={s.smallBtnGold} onClick={()=>onUpdate(work.id,{amountReceived:Number(work.totalValue)})}><CheckCircle2 size={14}/> marcar pago</button>}
       {work.status!=="entregue" && work.status!=="cancelado" && <button style={s.smallBtn} onClick={()=>onUpdate(work.id,{status:"entregue"})}><Check size={14}/> entregue</button>}
@@ -482,7 +482,7 @@ function PendingCard({work,client,onUpdate}) {
   return <div style={s.card}>
     <div style={s.cardTitle}>{work.title}</div>
     <div style={s.muted}>{client?.name||work.service}{work.dueDate?` · vence ${formatDate(work.dueDate)}`:""}</div>
-    <div style={{...s.valueLine,marginTop:12}}><strong style={{color:"#E8A33D"}}>R$ {money(rest)}</strong><button style={s.smallBtnGold} onClick={()=>onUpdate(work.id,{amountReceived:Number(work.totalValue)})}><CheckCircle2 size={14}/> recebi</button></div>
+    <div style={{...s.valueLine,marginTop:12}}><strong style={{color:"#496778"}}>R$ {money(rest)}</strong><button style={s.smallBtnGold} onClick={()=>onUpdate(work.id,{amountReceived:Number(work.totalValue)})}><CheckCircle2 size={14}/> recebi</button></div>
   </div>
 }
 
@@ -499,7 +499,7 @@ function ExpenseCard({expense,onDelete}) {
   return <div style={s.card}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}>
       <div><div style={s.cardTitle}>{expense.description}</div><div style={s.muted}>{formatDate(expense.date)} · {expense.category}</div></div>
-      <div style={{display:"flex",alignItems:"center",gap:7}}><strong style={{color:"#C75450",fontFamily:"'IBM Plex Mono'"}}>− R$ {money(expense.value)}</strong><button style={s.trashBtn} onClick={()=>onDelete(expense.id)}><Trash2 size={14}/></button></div>
+      <div style={{display:"flex",alignItems:"center",gap:7}}><strong style={{color:"#496778",fontFamily:"'IBM Plex Mono'"}}>− R$ {money(expense.value)}</strong><button style={s.trashBtn} onClick={()=>onDelete(expense.id)}><Trash2 size={14}/></button></div>
     </div>
   </div>
 }
@@ -518,7 +518,7 @@ function ClientCard({client,works,onDelete}) {
 
 function Status({status}) {
   const map={orcamento:"orçamento",confirmado:"confirmado",realizado:"realizado",entregue:"entregue",cancelado:"cancelado"};
-  return <span style={{...s.status,color:status==="cancelado"?"#C75450":status==="entregue"?"#E8A33D":"#A9A9A4"}}>{map[status]||status}</span>
+  return <span style={{...s.status,color:status==="cancelado"?"#C75450":status==="entregue"?"#496778":"#A9A9A4"}}>{map[status]||status}</span>
 }
 
 function Modal({title,close,children}) {
@@ -528,12 +528,12 @@ function Modal({title,close,children}) {
 }
 
 function NavBtn({active,onClick,icon,label}) {
-  return <button style={{...s.navBtn,color:active?"#E8A33D":"#777772"}} onClick={onClick}>{icon}<small>{label}</small></button>
+  return <button style={{...s.navBtn,color:active?"#496778":"#777772"}} onClick={onClick}>{icon}<small>{label}</small></button>
 }
 function formatDate(v){if(!v)return "";const [y,m,d]=v.split("-");return `${d}/${m}/${y}`}
 
 const s={
-  page:{minHeight:"100vh",background:"#0A0A0A",color:"#F5F5F0",fontFamily:"'Montserrat',sans-serif"},
+  page:{minHeight:"100vh",background:"#F7F7F5",color:"#303030",fontFamily:"'Montserrat',sans-serif"},
   container:{maxWidth:520,margin:"0 auto",padding:"26px 18px 120px"},
   header:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12},
   brand:{display:"flex",gap:8,alignItems:"center",fontFamily:"'IBM Plex Mono', monospace",fontSize:10,letterSpacing:2.2,color:"#8A8A85"},
@@ -542,33 +542,33 @@ const s={
   localWarn:{fontFamily:"'IBM Plex Mono'",fontSize:10,color:"#8A8A85",border:"1px dashed #33332f",padding:"8px 10px",borderRadius:8,marginTop:14,lineHeight:1.5},
   error:{fontSize:11,color:"#C75450",marginTop:10},
   month:{display:"flex",alignItems:"center",justifyContent:"space-between",fontFamily:"'IBM Plex Mono'",fontSize:13,textTransform:"uppercase",letterSpacing:1.2,margin:"22px 0 17px"},
-  hero:{background:"#141414",border:"1px solid #2A2A28",borderRadius:15,padding:20},
+  hero:{background:"#F1F1EF",border:"1px solid #D9D9D6",borderRadius:15,padding:20},
   label:{fontFamily:"'IBM Plex Mono'",fontSize:10,letterSpacing:1.6,color:"#8A8A85"},
   heroMoney:{fontFamily:"'IBM Plex Mono'",fontSize:33,margin:"6px 0 18px"},
   gridStats:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14},
   miniStat:{display:"flex",alignItems:"center",gap:8,minWidth:0},
-  miniIcon:{color:"#E8A33D",display:"flex"},
+  miniIcon:{color:"#496778",display:"flex"},
   sectionTitle:{fontFamily:"'IBM Plex Mono'",fontSize:10.5,letterSpacing:1.5,textTransform:"uppercase",color:"#8A8A85",margin:"27px 0 10px"},
-  card:{background:"#141414",border:"1px solid #2A2A28",borderRadius:11,padding:"13px 14px",marginBottom:9},
+  card:{background:"#F1F1EF",border:"1px solid #D9D9D6",borderRadius:11,padding:"13px 14px",marginBottom:9},
   cardTitle:{fontSize:14,fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"},
   muted:{fontFamily:"'IBM Plex Mono'",fontSize:10.5,color:"#858580",marginTop:4,lineHeight:1.5},
   valueLine:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,fontFamily:"'IBM Plex Mono'",fontSize:12,marginTop:11},
   status:{fontFamily:"'IBM Plex Mono'",fontSize:9,textTransform:"uppercase",letterSpacing:.5,border:"1px solid #383834",padding:"3px 6px",borderRadius:5,whiteSpace:"nowrap"},
   actions:{display:"flex",gap:7,alignItems:"center",marginTop:11},
   smallBtn:{display:"flex",gap:5,alignItems:"center",border:"1px solid #383834",background:"#1B1B19",color:"#A7A7A2",borderRadius:7,padding:"6px 8px",fontSize:10},
-  smallBtnGold:{display:"flex",gap:5,alignItems:"center",border:"1px solid #785824",background:"rgba(232,163,61,.08)",color:"#E8A33D",borderRadius:7,padding:"6px 8px",fontSize:10},
+  smallBtnGold:{display:"flex",gap:5,alignItems:"center",border:"1px solid #785824",background:"rgba(232,163,61,.08)",color:"#496778",borderRadius:7,padding:"6px 8px",fontSize:10},
   trashBtn:{border:0,background:"transparent",color:"#666660",padding:5,display:"flex"},
   dateBadge:{width:44,height:44,borderRadius:9,background:"#1D1D1A",border:"1px solid #30302D",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontFamily:"'IBM Plex Mono'",flexShrink:0},
   empty:{textAlign:"center",padding:"25px 16px",color:"#666660",fontSize:12},
   nav:{position:"fixed",left:"50%",bottom:0,transform:"translateX(-50%)",width:"100%",maxWidth:520,display:"grid",gridTemplateColumns:"repeat(5,1fr)",background:"rgba(10,10,10,.96)",borderTop:"1px solid #252523",padding:"10px 7px calc(10px + env(safe-area-inset-bottom))",zIndex:4},
   navBtn:{background:"transparent",border:0,display:"flex",flexDirection:"column",alignItems:"center",gap:4,fontSize:9},
-  fab:{position:"fixed",right:"max(22px, calc((100vw - 520px)/2 + 22px))",bottom:"calc(77px + env(safe-area-inset-bottom))",width:52,height:52,borderRadius:"50%",border:0,background:"#E8A33D",color:"#0A0A0A",display:"grid",placeItems:"center",boxShadow:"0 8px 25px rgba(232,163,61,.28)",zIndex:5},
+  fab:{position:"fixed",right:"max(22px, calc((100vw - 520px)/2 + 22px))",bottom:"calc(77px + env(safe-area-inset-bottom))",width:52,height:52,borderRadius:"50%",border:0,background:"#496778",color:"#0A0A0A",display:"grid",placeItems:"center",boxShadow:"0 8px 25px rgba(232,163,61,.28)",zIndex:5},
   overlay:{position:"fixed",inset:0,background:"rgba(0,0,0,.7)",display:"flex",alignItems:"flex-end",justifyContent:"center",zIndex:20},
   modal:{width:"100%",maxWidth:520,maxHeight:"91vh",overflowY:"auto",background:"#141414",border:"1px solid #2A2A28",borderBottom:0,borderRadius:"18px 18px 0 0",padding:"20px 18px calc(28px + env(safe-area-inset-bottom))"},
   modalHead:{display:"flex",justifyContent:"space-between",alignItems:"center",fontFamily:"'IBM Plex Mono'",fontSize:11,textTransform:"uppercase",letterSpacing:1.5,color:"#9A9A95",marginBottom:14},
   formLabel:{display:"block",fontSize:10,textTransform:"uppercase",letterSpacing:.8,color:"#8A8A85",margin:"12px 0 6px"},
   input:{width:"100%",background:"#0A0A0A",border:"1px solid #30302D",borderRadius:8,padding:"11px 10px",color:"#F4F4EF",fontSize:13},
   two:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:9},
-  submit:{width:"100%",border:0,borderRadius:9,background:"#E8A33D",color:"#0A0A0A",fontWeight:700,padding:13,marginTop:20},
+  submit:{width:"100%",border:0,borderRadius:9,background:"#496778",color:"#0A0A0A",fontWeight:700,padding:13,marginTop:20},
   linkBtn:{width:"100%",border:0,background:"transparent",color:"#A8A8A3",fontSize:12},
 };
